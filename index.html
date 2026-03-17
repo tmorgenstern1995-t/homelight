@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homelight — Ночники с историей</title>
+<meta name="description" content="Homelight — ночники ручной работы. Каждый домик — копия реально существующего дома в одной из деревень России.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --blue: #1a5f8a;
+  --blue-light: #2980b9;
+  --blue-deep: #0d3d5c;
+  --teal: #2ab5a0;
+  --teal-light: #4ecdc4;
+  --teal-pale: #e0f5f3;
+  --white: #ffffff;
+  --off: #f4f9fb;
+  --text: #1a2e3b;
+  --muted: #5a7a8a;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 5%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(42,181,160,0.15);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--blue-deep); letter-spacing: 1px; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-btn {
+  display: inline-block;
+  background: var(--blue-deep); color: white;
+  padding: 10px 28px; border-radius: 50px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: transform .2s, background .2s;
+  font-family: 'Nunito', sans-serif;
+}
+.nav-btn:hover { background: var(--teal); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0d3d5c 0%, #1a5f8a 40%, #1a8a7a 80%, #2ab5a0 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 5% 60px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite; }
+.hero-badge {
+  display: inline-block; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 20px;
+  padding: 6px 18px; font-size: 12px; color: rgba(255,255,255,0.85);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 110px);
+  font-weight: 500; color: white;
+  line-height: 0.95; letter-spacing: -1px;
+  margin-bottom: 24px; position: relative;
+}
+.hero h1 span { color: var(--teal-light); font-style: italic; }
+.hero-tagline {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: rgba(255,255,255,0.75);
+  font-weight: 300; letter-spacing: 1px;
+  margin-bottom: 48px; max-width: 480px; position: relative;
+}
+.btn-order {
+  display: inline-block;
+  background: white; color: var(--blue-deep);
+  padding: 16px 48px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.5px;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  font-family: 'Nunito', sans-serif; position: relative;
+}
+.btn-order:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.hero-houses {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: flex-end; height: 120px;
+}
+.hero-houses svg { opacity: 0.12; }
+
+/* ABOUT */
+.about-wrap { background: var(--white); }
+.about {
+  padding: 100px 5%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.about-visual {
+  position: relative; display: flex; justify-content: center; align-items: center;
+}
+.glow-circle {
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,181,160,0.15) 0%, rgba(26,95,138,0.05) 70%, transparent 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.house-icon { font-size: 80px; animation: float 6s ease-in-out infinite; }
+.orbit {
+  position: absolute; border: 1px dashed rgba(42,181,160,0.3);
+  border-radius: 50%; animation: spin 20s linear infinite;
+}
+.orbit-1 { width: 220px; height: 220px; }
+.orbit-2 { width: 320px; height: 320px; animation-duration: 30s; animation-direction: reverse; }
+.orbit-dot {
+  position: absolute; width: 8px; height: 8px;
+  background: var(--teal); border-radius: 50%; top: -4px; left: 50%; transform: translateX(-50%);
+}
+.about-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 52px); font-weight: 500;
+  color: var(--blue-deep); line-height: 1.1; margin-bottom: 24px;
+}
+.about-text h2 em { color: var(--teal); font-style: italic; }
+.about-text p {
+  font-size: 16px; line-height: 1.8; color: var(--muted);
+  margin-bottom: 20px; font-weight: 400;
+}
+.about-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.tag {
+  padding: 8px 16px; border-radius: 20px;
+  background: var(--teal-pale); color: var(--blue-deep);
+  font-size: 13px; font-weight: 600;
+}
+
+/* PRODUCTS */
+.products-section { padding: 80px 5%; background: var(--off); }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 52px); font-weight: 500;
+  color: var(--blue-deep); margin-bottom: 12px;
+}
+.section-header p { color: var(--muted); font-size: 16px; }
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px; max-width: 1200px; margin: 0 auto;
+}
+.product-card {
+  background: white; border-radius: 20px; overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 4px 20px rgba(26,95,138,0.06);
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,95,138,0.14); }
+.product-image {
+  height: 240px; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.product-image.blue-bg { background: linear-gradient(135deg, #0d3d5c 0%, #1a5f8a 100%); }
+.product-image.teal-bg { background: linear-gradient(135deg, #0f6e56 0%, #2ab5a0 100%); }
+.product-image.warm-bg { background: linear-gradient(135deg, #1a3d5c 0%, #2a6b8a 100%); }
+.product-image.night-bg { background: linear-gradient(135deg, #0d2030 0%, #1a4060 100%); }
+.house-3d { font-size: 72px; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4)); z-index: 1; }
+.glow-effect {
+  position: absolute; width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(255,220,100,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.product-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.15); color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.product-info { padding: 24px; }
+.product-region { font-size: 11px; color: var(--teal); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.product-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--blue-deep); margin-bottom: 8px; }
+.product-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-size: 22px; font-weight: 700; color: var(--blue); }
+.btn-cart {
+  background: var(--blue); color: white;
+  border: none; border-radius: 30px; padding: 10px 22px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .15s;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-cart:hover { background: var(--teal); transform: scale(1.03); }
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, #1a5f8a 50%, #1a8a7a 100%);
+  padding: 100px 5%; text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(42,181,160,0.15) 0%, transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 60px); font-weight: 500;
+  color: white; margin-bottom: 16px; position: relative;
+}
+.cta-section h2 em { color: var(--teal-light); font-style: italic; }
+.cta-section > p {
+  color: rgba(255,255,255,0.7); font-size: 17px;
+  max-width: 500px; margin: 0 auto 40px; position: relative;
+}
+.cta-contacts {
+  display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+  margin-bottom: 48px; position: relative;
+}
+.contact-item { text-align: center; }
+.contact-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.contact-value { color: white; font-size: 16px; font-weight: 500; text-decoration: none; display: block; }
+.contact-value:hover { color: var(--teal-light); }
+.btn-cta {
+  display: inline-block;
+  background: white; color: var(--blue-deep);
+  padding: 18px 56px; border-radius: 50px;
+  font-size: 16px; font-weight: 700; cursor: pointer; border: none;
+  transition: transform .2s, box-shadow .2s; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25); position: relative;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+
+footer {
+  text-align: center; padding: 30px;
+  background: var(--blue-deep); color: rgba(255,255,255,0.4);
+  font-size: 13px;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  .about { grid-template-columns: 1fr; gap: 40px; padding: 60px 5%; }
+  .about-visual { display: none; }
+  .nav-links { display: none; }
+  .cta-contacts { gap: 24px; }
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Homelight</div>
+  <ul class="nav-links">
+    <li><a href="#about">О бренде</a></li>
+    <li><a href="#products">Коллекция</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-badge">Ночники ручной работы</div>
+  <h1>Home<span>light</span></h1>
+  <p class="hero-tagline">Частичка света, будто из детства</p>
+  <button class="btn-order" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Выбрать ночник</button>
+  <div class="hero-houses">
+    <svg width="800" height="100" viewBox="0 0 800 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="60" y="40" width="50" height="60" fill="white"/>
+      <polygon points="60,40 85,10 110,40" fill="white"/>
+      <rect x="73" y="70" width="14" height="30" fill="rgba(0,0,0,0.2)"/>
+      <rect x="160" y="30" width="70" height="70" fill="white"/>
+      <polygon points="160,30 195,0 230,30" fill="white"/>
+      <rect x="175" y="65" width="20" height="35" fill="rgba(0,0,0,0.2)"/>
+      <rect x="320" y="45" width="40" height="55" fill="white"/>
+      <polygon points="320,45 340,20 360,45" fill="white"/>
+      <rect x="330" y="72" width="12" height="28" fill="rgba(0,0,0,0.2)"/>
+      <rect x="440" y="25" width="80" height="75" fill="white"/>
+      <polygon points="440,25 480,-5 520,25" fill="white"/>
+      <rect x="456" y="60" width="22" height="40" fill="rgba(0,0,0,0.2)"/>
+      <rect x="600" y="35" width="55" height="65" fill="white"/>
+      <polygon points="600,35 627,8 655,35" fill="white"/>
+      <rect x="614" y="67" width="16" height="33" fill="rgba(0,0,0,0.2)"/>
+      <rect x="710" y="50" width="45" height="50" fill="white"/>
+      <polygon points="710,50 732,28 755,50" fill="white"/>
+      <rect x="720" y="75" width="13" height="25" fill="rgba(0,0,0,0.2)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-wrap">
+  <section class="about" id="about">
+    <div class="about-visual">
+      <div class="glow-circle">
+        <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+        <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+        <div class="house-icon">🏠</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Ночники<br>с <em>историей</em></h2>
+      <p>Homelight — это не просто светильники. Каждый домик — это копия реально существующего дома в одной из деревень нашей огромной страны.</p>
+      <p>Это история, тепло наших предков. Мы с трепетом относимся к тому, что делаем и хотим помогать деревням жить дальше.</p>
+      <p>В каждом ночнике есть вкладыш с историей деревни. А каждая ваша покупка — это помощь малым населённым пунктам.</p>
+      <div class="about-tags">
+        <span class="tag">📜 Вкладыш с историей</span>
+        <span class="tag">🤝 Помощь деревням</span>
+        <span class="tag">✋ Ручная работа</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>Коллекция</h2>
+    <p>Каждый дом — реальная история, реальная деревня</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-image blue-bg">
+        <div class="glow-effect"></div>
+        <div class="house-3d">🏡</div>
+        <span class="product-badge">Хит</span>
+      </div>
+      <div class="product-info">
+        <div class="product-region">Вологодская область</div>
+        <div class="product-name">Дом Марьино</div>
+        <div class="product-desc">Деревня Марьино, 1847 год постройки. Пятистенок с резными наличниками и голубой крышей.</div>
+        <div class="product-footer">
+          <span class="product-price">2 490 ₽</span>
+          <button class="btn-cart" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-image teal-bg">
+        <div class="glow-effect"></div>
+        <div class="house-3d">🏘</div>
+        <span class="product-badge">Новинка</span>
+      </div>
+      <div class="product-info">
+        <div class="product-region">Архангельская область</div>
+        <div class="product-name">Изба Северянка</div>
+        <div class="product-desc">Деревня Кимжа, постройка конца XIX века. Высокая изба с подклетом и амбаром.</div>
+        <div class="product-footer">
+          <span class="product-price">2 790 ₽</span>
+          <button class="btn-cart" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-image warm-bg">
+        <div class="glow-effect"></div>
+        <div class="house-3d">🏠</div>
+      </div>
+      <div class="product-info">
+        <div class="product-region">Псковская область</div>
+        <div class="product-name">Усадьба Заречье</div>
+        <div class="product-desc">Деревня Заречье, купеческий дом 1902 года. Двухэтажный, с мезонином и садом.</div>
+        <div class="product-footer">
+          <span class="product-price">3 190 ₽</span>
+          <button class="btn-cart" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-image night-bg">
+        <div class="glow-effect"></div>
+        <div class="house-3d">🛖</div>
+        <span class="product-badge">Лимитед</span>
+      </div>
+      <div class="product-info">
+        <div class="product-region">Костромская область</div>
+        <div class="product-name">Терем Лесной</div>
+        <div class="product-desc">Деревня Шаблово, охотничий дом 1875 года. Фигурная резьба, три окна со ставнями.</div>
+        <div class="product-footer">
+          <span class="product-price">3 490 ₽</span>
+          <button class="btn-cart" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA & CONTACTS -->
+<section class="cta-section" id="contact">
+  <h2>Зажгите свой <em>огонёк</em></h2>
+  <p>Оформите заказ или задайте вопрос — мы ответим быстро и с теплом</p>
+  <div class="cta-contacts">
+    <div class="contact-item">
+      <div class="contact-label">Telegram</div>
+      <a href="https://t.me/homelight_ru" class="contact-value">@homelight_ru</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">ВКонтакте</div>
+      <a href="https://vk.com/homelight" class="contact-value">vk.com/homelight</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Почта</div>
+      <a href="mailto:hello@homelight.ru" class="contact-value">hello@homelight.ru</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Телефон</div>
+      <a href="tel:+79001234567" class="contact-value">+7 900 123-45-67</a>
+    </div>
+  </div>
+  <button class="btn-cta" onclick="window.location.href='mailto:hello@homelight.ru'">Заказать ночник</button>
+</section>
+
+<footer>
+  © 2025 Homelight — ночники с историей. Каждая покупка помогает деревням жить дальше.
+</footer>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 3}s;
+      animation-duration: ${2 + Math.random() * 3}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+</script>
+</body>
+</html>
